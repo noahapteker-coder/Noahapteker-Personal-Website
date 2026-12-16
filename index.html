@@ -569,31 +569,33 @@
       </article>
 
       <article class="proj rv">
-        <div class="top mono"><span>#0002/03 · Research · Columbia</span><span class="badge">Ongoing</span></div>
+        <div class="top mono"><span>#0002/03 · Research · Columbia</span><span class="badge">Concluded</span></div>
         <h3>Bayesian Recruitment Curves</h3>
-        <div class="role">Movement Recovery Laboratory · research for academic credit · Sep 2026 – now</div>
-        <p><b>Bayesian modeling of non-sigmoidal neural recruitment curves.</b> When a nerve pathway is stimulated harder and harder, the muscle's response, the motor-evoked potential (MEP), grows along a "recruitment curve." Models usually assume an S shape, but real data often doesn't follow one. The goal is hierarchical Bayesian models that fit more flexible curves and show how much confidence each estimate deserves.</p>
+        <div class="role">Movement Recovery Laboratory · research for academic credit · Sep – Dec 2026</div>
+        <p><b>Bayesian modeling of non-sigmoidal neural recruitment curves.</b> When a nerve pathway is stimulated harder and harder, the muscle's response, the motor-evoked potential (MEP), grows along a "recruitment curve." Models usually assume an S shape, but real data often doesn't follow one. The project explored hierarchical Bayesian models that fit more flexible curves and show how much confidence each estimate deserves.</p>
         <ul>
-          <li>Extract MEPs from stimulation data and measure their size using the lab's Python pipelines</li>
-          <li>Build recruitment-curve models in the lab's <b>hbMEP</b> framework</li>
-          <li>Next: new curve functions, parameter uncertainty, and evaluating models on how well they predict</li>
+          <li>Extracted MEPs from stimulation data and measured their size using the lab's Python pipelines</li>
+          <li>Built recruitment-curve models in the lab's <b>hbMEP</b> framework</li>
+          <li>Laid the groundwork for testing new curve shapes and comparing models on how well they predict</li>
         </ul>
+        <p class="status">The project wrapped up at the end of the fall semester.</p>
         <div class="tags mono"><span>Python</span><span>Bayesian inference</span><span>Hierarchical models</span><span>Signal processing</span></div>
       </article>
 
       <article class="proj rv">
-        <div class="top mono"><span>#0003/03 · Quant finance · Columbia</span><span class="badge">In progress</span></div>
+        <div class="top mono"><span>#0003/03 · Quant finance · Columbia</span><span class="badge">Complete</span></div>
         <h3>Replicating X-Trend</h3>
-        <div class="role">IEOR 4576 Data-Driven Models in Finance · team of 3 · Fall 2026</div>
+        <div class="role">Data-Driven Models in Finance · with Cole Pridgen &amp; Francisco Canova · Fall 2026</div>
         <p><b>Few-shot learning for trend-following under regime change.</b> Classic momentum strategies tend to break down when markets shift abruptly. X-Trend (Wood, Kessler, Roberts &amp; Zohren, 2024) is a deep learning model that adapts by attending to similar past market regimes, which it finds using Gaussian-process change-point detection.</p>
         <ul>
-          <li>Replicating on 50 liquid futures (commodities, equity indices, rates, FX) from WRDS, 1990–2026</li>
-          <li>Extending the test to a new 2024–2026 out-of-sample period</li>
-          <li>Testing whether a regime-aware model beats buy-and-hold, time-series momentum, MACD, and a neural baseline without context on Sharpe ratio, especially in turbulent periods</li>
+          <li>Built the full pipeline in PyTorch: 49 liquid futures (commodities, equity indices, rates, FX) from WRDS, change-point detection, and walk-forward backtests from 1995 to 2025</li>
+          <li>Before trading costs, X-Trend reached a <b>2.21 Sharpe ratio</b> over 2018–2023, against 1.01 for the same model without context and 0.47–0.64 for classic trend-following</li>
+          <li>Our extension added trading costs: X-Trend trades about 67 times a year, and costs cut its net Sharpe to 0.55, below simple time-series momentum (1.01)</li>
+          <li>Training with a turnover penalty cut trading to about 10 times a year and lifted net Sharpe to 0.92</li>
         </ul>
-        <p class="status">Currently at the proposal stage. I'll post results here as they come in.</p>
-        <div class="tags mono"><span>LSTM + attention</span><span>Sharpe-ratio loss</span><span>Change-point detection</span><span>Futures</span><span>WRDS</span><span>Backtesting</span></div>
-        <div class="srcs mono"><a href="https://arxiv.org/abs/2310.10500" target="_blank" rel="noopener">Original paper (arXiv) ↗</a></div>
+        <p class="status">All strategies scaled to 15% volatility. To fit one GPU and a semester, we trained smaller ensembles than the paper.</p>
+        <div class="tags mono"><span>PyTorch</span><span>LSTM + attention</span><span>Sharpe-ratio loss</span><span>Change-point detection</span><span>Futures</span><span>Transaction costs</span></div>
+        <div class="srcs mono"><a href="https://github.com/FranciscoCan0/Few_Shot_Financial_Time_Series_Modeling" target="_blank" rel="noopener">GitHub ↗</a><a href="https://arxiv.org/abs/2310.10500" target="_blank" rel="noopener">Original paper (arXiv) ↗</a></div>
       </article>
     </div>
   </section>
